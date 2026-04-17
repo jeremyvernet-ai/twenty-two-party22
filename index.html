@@ -13,16 +13,19 @@
       --white: #ffffff;
       --soft-white: rgba(255,255,255,0.88);
       --glass: rgba(255,255,255,0.12);
-      --glass-strong: rgba(255,255,255,0.18);
       --border: rgba(255,255,255,0.22);
       --shadow: 0 20px 70px rgba(0,0,0,0.35);
       --text: #f8f9ff;
       --muted: rgba(248,249,255,0.78);
-      --success: #8cffc1;
-      --danger: #ffd2d9;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -65,58 +68,77 @@
       to { transform: translate(-2%, 2%) scale(1.08); }
     }
 
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
     .wrap {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1120px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 32px 0 60px;
+      padding: 20px 0 48px;
       position: relative;
       z-index: 1;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
       align-items: center;
       min-height: 100vh;
-      padding: 24px 0;
+      padding: 16px 0;
     }
 
     .card,
     .panel {
       background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 28px;
       box-shadow: var(--shadow);
     }
 
     .brand-card {
-      padding: 34px;
+      padding: 30px;
       position: relative;
       overflow: hidden;
+      animation: floatCard 6s ease-in-out infinite;
     }
 
     .brand-card::before {
       content: "";
       position: absolute;
-      inset: -30% auto auto -20%;
+      inset: -25% auto auto -15%;
       width: 220px;
       height: 220px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(65,150,255,0.38), transparent 70%);
       filter: blur(12px);
+      animation: pulseGlow 5s ease-in-out infinite;
     }
 
     .brand-card::after {
       content: "";
       position: absolute;
-      inset: auto -15% -20% auto;
+      inset: auto -15% -18% auto;
       width: 240px;
       height: 240px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255,50,110,0.30), transparent 70%);
       filter: blur(12px);
+      animation: pulseGlow 5.8s ease-in-out infinite;
     }
 
     .eyebrow {
@@ -127,11 +149,11 @@
       border-radius: 999px;
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.16);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--soft-white);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .spark {
@@ -143,11 +165,13 @@
     }
 
     h1 {
-      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      font-size: clamp(2.6rem, 6vw, 5.3rem);
       line-height: 0.92;
       margin: 0;
       letter-spacing: 0.03em;
       text-transform: uppercase;
+      position: relative;
+      z-index: 1;
     }
 
     .gradient-title {
@@ -160,7 +184,7 @@
 
     .party-script {
       display: block;
-      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      font-size: clamp(2.1rem, 5vw, 4.8rem);
       font-style: italic;
       text-transform: none;
       margin-top: 6px;
@@ -171,16 +195,42 @@
     .lead {
       color: var(--muted);
       max-width: 580px;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       line-height: 1.65;
-      margin: 20px 0 26px;
+      margin: 18px 0 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-highlight {
+      margin-bottom: 14px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-highlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      animation: shimmer 4.8s linear infinite;
     }
 
     .details {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 24px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
     }
 
     .detail-box {
@@ -192,7 +242,7 @@
 
     .detail-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: rgba(255,255,255,0.68);
@@ -204,24 +254,48 @@
       font-weight: 700;
     }
 
+    #countdown {
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      letter-spacing: 0.03em;
+    }
+
     .panel {
       padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -70px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%);
+      filter: blur(4px);
     }
 
     .panel h2 {
       margin: 0 0 10px;
       font-size: 1.7rem;
+      position: relative;
+      z-index: 1;
     }
 
     .panel p {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       color: var(--muted);
       line-height: 1.55;
+      position: relative;
+      z-index: 1;
     }
 
     form {
       display: grid;
       gap: 15px;
+      position: relative;
+      z-index: 1;
     }
 
     .field-row {
@@ -250,9 +324,18 @@
       transition: 0.25s ease;
     }
 
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
-    select { appearance: none; }
-    option { color: #111; }
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255,255,255,0.55);
+    }
+
+    select {
+      appearance: none;
+    }
+
+    option {
+      color: #111;
+    }
 
     input:focus, select:focus, textarea:focus {
       border-color: rgba(255,255,255,0.38);
@@ -340,6 +423,7 @@
       color: rgba(255,255,255,0.65);
       font-size: 0.92rem;
       margin-top: 18px;
+      padding-bottom: 10px;
     }
 
     .message {
@@ -351,12 +435,16 @@
       border: 1px solid transparent;
     }
 
-    .message.show { display: block; }
+    .message.show {
+      display: block;
+    }
+
     .message.success {
       background: rgba(140,255,193,0.10);
       border-color: rgba(140,255,193,0.35);
       color: #eafff2;
     }
+
     .message.error {
       background: rgba(255,210,217,0.12);
       border-color: rgba(255,210,217,0.28);
@@ -364,16 +452,34 @@
     }
 
     @media (max-width: 920px) {
-      .panel, .brand-card { padding: 22px; border-radius: 24px; }
-      h1 { font-size: clamp(2.2rem, 12vw, 4rem); }
-      .party-script { font-size: clamp(2rem, 10vw, 3.6rem); }
-      .lead { font-size: 1rem; }
-      button { width: 100%; }
-      .cta { flex-direction: column; align-items: stretch; }
-
       .hero {
         grid-template-columns: 1fr;
         min-height: auto;
+        gap: 16px;
+        padding-top: 8px;
+      }
+
+      .wrap {
+        width: min(100% - 16px, 1120px);
+        padding-top: 10px;
+      }
+
+      .panel,
+      .brand-card {
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 12vw, 4rem);
+      }
+
+      .party-script {
+        font-size: clamp(2rem, 10vw, 3.5rem);
+      }
+
+      .lead {
+        font-size: 0.98rem;
       }
 
       .details,
@@ -382,7 +488,26 @@
         grid-template-columns: 1fr;
       }
 
-      .wrap { padding-top: 18px; }
+      .cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        font-size: 16px;
+      }
+
+      .detail-box,
+      .countdown-highlight {
+        padding: 16px;
+      }
     }
   </style>
 </head>
@@ -393,19 +518,22 @@
     <section class="hero">
       <div class="card brand-card">
         <div class="eyebrow"><span class="spark"></span> Invitation officielle</div>
+
         <h1>
           <span class="gradient-title">Twenty-Two</span>
           <span class="party-script">Party</span>
         </h1>
+
         <p class="lead">
           Viens célébrer mes 22 ans dans une ambiance festive, élégante et lumineuse.
           Merci de confirmer ta présence pour la soirée du <strong>30 mai 2026 à 19h</strong>.
         </p>
 
-        <div id="countdownBox" class="detail-box" style="margin-bottom:14px; grid-column:1/-1; text-align:center;">
-            <span class="detail-label">Compte à rebours</span>
-            <span id="countdown" class="detail-value">Chargement...</span>
-          </div>
+        <div class="countdown-highlight">
+          <span class="detail-label">Compte à rebours</span>
+          <span id="countdown" class="detail-value">Chargement...</span>
+        </div>
+
         <div class="details">
           <div class="detail-box">
             <span class="detail-label">Date</span>
@@ -414,6 +542,10 @@
           <div class="detail-box">
             <span class="detail-label">Heure</span>
             <span class="detail-value">19h00</span>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Participation</span>
+            <span class="detail-value">Sur confirmation</span>
           </div>
           <div class="detail-box">
             <span class="detail-label">Ambiance</span>
@@ -426,7 +558,7 @@
         <h2>Valider ma participation</h2>
         <p>Remplis ce formulaire pour confirmer ta présence à la soirée.</p>
 
-        <form id="rsvpForm">
+        <form id="rsvpForm" action="https://formspree.io/f/mrerqobr" method="POST">
           <div class="field-row">
             <div>
               <label for="name">Nom complet</label>
@@ -474,7 +606,7 @@
           </div>
 
           <div class="cta">
-            <span class="note">Validation instantanée en HTML / JavaScript.</span>
+            <span class="note">Réponse enregistrée automatiquement.</span>
             <button type="submit">Confirmer ma réponse</button>
           </div>
 
@@ -489,13 +621,35 @@
   <script>
     const form = document.getElementById('rsvpForm');
     const formMessage = document.getElementById('formMessage');
+    const countdown = document.getElementById('countdown');
+    const targetDate = new Date('2026-05-30T19:00:00');
 
     function showMessage(type, text) {
       formMessage.className = `message show ${type}`;
       formMessage.textContent = text;
     }
 
-    form.addEventListener('submit', function (event) {
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        countdown.textContent = 'La soirée commence !';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      countdown.textContent = `${days}j ${hours}h ${mins}m ${secs}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
 
       const name = document.getElementById('name').value.trim();
@@ -514,30 +668,39 @@
         return;
       }
 
-      if (attendance === 'Présent(e)') {
-        showMessage('success', `Merci ${name} ! Ta présence est bien confirmée pour le 30 mai 2026 à 19h. Réservation enregistrée pour ${guests} personne(s).`);
-      } else {
-        showMessage('success', `Merci ${name}. Ta réponse a bien été prise en compte. Peut-être à une prochaine fête !`);
-      }
+      const formData = new FormData(form);
 
-      form.reset();
-      document.querySelector('input[name="attendance"][value="Présent(e)"]').checked = true;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          if (attendance === 'Présent(e)') {
+            showMessage(
+              'success',
+              `Merci ${name} ! Ta présence est bien confirmée pour le 30 mai 2026 à 19h. Réservation enregistrée pour ${guests} personne(s).`
+            );
+          } else {
+            showMessage(
+              'success',
+              `Merci ${name}. Ta réponse a bien été prise en compte.`
+            );
+          }
+
+          form.reset();
+          document.querySelector('input[name="attendance"][value="Présent(e)"]').checked = true;
+        } else {
+          showMessage('error', 'Une erreur est survenue lors de l’envoi. Merci de réessayer.');
+        }
+      } catch (error) {
+        showMessage('error', 'Impossible d’envoyer le formulaire pour le moment.');
+      }
     });
-  
-    const countdown = document.getElementById('countdown');
-    const targetDate = new Date('2026-05-30T19:00:00');
-    function updateCountdown(){
-      const now = new Date();
-      const diff = targetDate - now;
-      if(diff <= 0){ countdown.textContent = 'La soirée commence !'; return; }
-      const days = Math.floor(diff / (1000*60*60*24));
-      const hours = Math.floor((diff / (1000*60*60)) % 24);
-      const mins = Math.floor((diff / (1000*60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      countdown.textContent = `${days}j ${hours}h ${mins}m ${secs}s`;
-    }
-    updateCountdown();
-    setInterval(updateCountdown,1000);
   </script>
 </body>
 </html>
